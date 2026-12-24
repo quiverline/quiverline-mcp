@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch on Clanker — Quiverline</title>
+<meta name="description" content="Prepare a Clanker v5 token launch on Base (8453) with Quiverline, then launch it on Clanker itself and sign in your own wallet.">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://quiverline.xyz/launch.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Launch on Clanker — Quiverline">
+<meta property="og:description" content="Prepare a Clanker v5 token launch on Base (8453) with Quiverline, then launch it on Clanker itself and sign in your own wallet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quiverline.xyz/launch.html">
+<meta property="og:image" content="https://quiverline.xyz/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://quiverline.xyz/logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#f2f0ea;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:#7FE3B0}.wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px}header img{width:44px;height:44px;object-fit:contain}
+h1{font-size:34px;margin:18px 0 6px;letter-spacing:-.02em}.sub{color:#a9a79e;line-height:1.55;margin:0 0 22px}
+.grad{background:linear-gradient(90deg,#7FE3B0,#0a7a4b,#7FE3B0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:#111411;border:1px solid #262626;border-radius:18px;padding:20px;margin:16px 0}
+label{display:block;font-size:13px;color:#c9c6bb;margin:16px 0 6px}label:first-child{margin-top:0}
+input,textarea,select{width:100%;background:#0a0b0e;border:1px solid #3a423c;border-radius:12px;color:#fff;padding:12px 14px;font-size:16px}
+textarea{min-height:84px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.hint{font-size:12px;color:#8b897f;margin-top:5px;line-height:1.5}
+button{border:0;border-radius:999px;padding:14px 22px;font-size:16px;font-weight:700;cursor:pointer}
+.btn{background:linear-gradient(90deg,#7FE3B0,#0a7a4b,#7FE3B0);color:#14100a;width:100%;display:block;text-align:center;text-decoration:none}
+.btn2{background:#161a16;color:#f2f0ea;border:1px solid #333845;width:100%}
+button:disabled{opacity:.45;cursor:not-allowed}.stack{display:grid;gap:12px;margin-top:18px}
+#status{white-space:pre-wrap;word-break:break-word;background:#0a0b0e;border:1px solid #262626;border-radius:14px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.65;min-height:52px}
+.ok{color:#57d98d}.bad{color:#ff7a7a}.warn{color:#7FE3B0}
+#preview{width:84px;height:84px;object-fit:cover;border-radius:16px;border:1px solid #3a423c;display:none;margin-top:10px}
+.note{font-size:13px;color:#a9a79e;line-height:1.6}
+#drop{border:1.5px dashed #3a423c;border-radius:16px;padding:22px 16px;text-align:center;cursor:pointer;background:#0a0b0e}
+#drop:hover,#drop.over{border-color:#7FE3B0}
+#drop .big{font-size:28px;line-height:1}#drop b{display:block;margin:8px 0 4px}
+#drop span{font-size:12px;color:#8b897f}
+ol.steps{margin:0;padding-left:22px;line-height:1.7;color:#d8d5cb}
+ol.steps b{color:#fff}
+</style></head><body><div class="wrap">
+<header><img src="/logo.png" alt="Quiverline"><b>QUIVERLINE</b><span style="margin-left:auto"><a href="/">← Home</a></span></header>
+<h1>Launch on <span class="grad">Clanker</span></h1>
+<p class="sub">Quiverline runs on <b>Base (8453)</b> with <b>Clanker</b>. This page helps you prepare everything first — name, symbol, tax, logo link, socials — then you launch on <b>Clanker itself</b> and <b>sign in your own wallet</b>. Quiverline never holds your keys, and this page does not send any transaction.</p>
+
+<div class="card">
+<ol class="steps">
+<li><b>Prepare below.</b> Pick a name and symbol nobody can confuse with an existing project, and set your creator tax.</li>
+<li><b>Upload the logo</b> here to get a hosted image link, or paste your own https/ipfs link.</li>
+<li><b>Copy your launch details</b>, open Clanker's official deploy page, and paste them in.</li>
+<li><b>Check before you sign:</b> chain Base (8453), the tax you chose, and the fee recipient wallet. Then sign in your wallet.</li>
+<li><b>After launch,</b> run the new contract through <a href="/#guard">Guard</a> and share the contract address — never just the symbol. Copycats reuse symbols on purpose.</li>
+</ol>
+<p class="note" style="margin-top:14px">Clanker v5 fees: you set a buy/sell tax of 1–10%. Clanker takes max(10% of the tax, 0.5% of the trade), capped at 1% of the trade; the rest goes to you as creator. Example: $10,000 of volume at a 2% tax = $150 creator / $50 Clanker. Gas is ETH on Base and it's yours.</p>
+</div>
+
+<div class="card">
+<label>Token name *</label><input id="name" maxlength="64" placeholder="e.g. Quiverline">
+<div class="row"><div><label>Symbol *</label><input id="symbol" maxlength="16" placeholder="e.g. QUIVERLINE" style="text-transform:uppercase"></div>
+<div><label>Creator tax % (Clanker v5, 1–10)</label><input id="tax" type="number" min="1" max="10" step="0.1" value="2"></div></div>
+<div class="hint" id="feeHint"></div>
+<label>Description</label><textarea id="desc" maxlength="1000" placeholder="What is this token?"></textarea>
+<label>Token logo</label>
+<div id="drop"><div class="big">⬆</div><b>Tap to upload image</b><span>PNG, JPG, WEBP or GIF · square works best · or drag &amp; drop here</span>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div>
+<img id="preview" alt="Logo preview">
+<div class="hint" id="uploadHint">Upload here and the hosted image link is filled in below automatically, ready to paste into Clanker.</div>
+<label>Logo image URL (https:// or ipfs://)</label><input id="logo" value="https://quiverline.xyz/logo.png" placeholder="https://…/logo.png">
+<div class="hint">The Quiverline logo is prefilled as an example; change it if your token is different.</div>
+<div class="row"><div><label>X / Twitter</label><input id="tw" placeholder="@handle"></div>
+<div><label>Website</label><input id="web" placeholder="https://…"></div></div>
+<div class="row"><div><label>Telegram</label><input id="tg" placeholder="@handle"></div>
+<div><label>Discord</label><input id="dc" placeholder="https://discord.gg/…"></div></div>
+<div class="stack">
+<button class="btn2" id="copyDetails" type="button">1 · Copy launch details</button>
+<a class="btn" href="https://www.clanker.world/deploy" target="_blank" rel="noopener">2 · Open Clanker deploy ↗</a>
+</div>
+<p class="note">The deploy link goes to Clanker's official site (clanker.world). Always check the domain before connecting a wallet — launch pages are a favourite phishing target. Quiverline is an independent project, not affiliated with Base or Clanker.</p>
+</div>
+
+<div id="status">Ready. Nothing on this page can sign or send a transaction.</div>
+<p class="note" style="margin-top:16px">No official $QUIVERLINE contract exists on Base yet. If you launch a token with that symbol, it is not the official one — the official contract, when it exists, will be announced on <a href="/">quiverline.xyz</a> first. Verify by contract, never by symbol.</p>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+function log(m,cls){var s=$("status");s.innerHTML="";var d=document.createElement("div");if(cls)d.className=cls;d.textContent=m;s.appendChild(d)}
+function feeHint(){
+ var tax=parseFloat($("tax").value);
+ if(!(tax>=1&&tax<=10)){$("feeHint").textContent="Clanker v5 creator tax must be between 1% and 10%.";return}
+ var clanker=Math.min(1,Math.max(0.1*tax,0.5)),creator=tax-clanker;
+ $("feeHint").textContent="At a "+tax+"% tax, $10,000 of volume pays $"+Math.round(100*creator)+" to you and $"+Math.round(100*clanker)+" to Clanker.";
+}
+$("tax").addEventListener("input",feeHint);feeHint();
+function details(){
+ var name=$("name").value.trim(),sym=$("symbol").value.trim().toUpperCase(),logo=$("logo").value.trim();
+ if(!name)throw new Error("Enter a token name first.");
+ if(!/^[A-Z0-9]{1,16}$/.test(sym))throw new Error("Symbol must be 1-16 letters/numbers.");
+ var tax=parseFloat($("tax").value);
+ if(!(tax>=1&&tax<=10))throw new Error("Creator tax must be 1-10% on Clanker v5.");
+ if(logo&&!/^(https:\/\/|ipfs:\/\/)/.test(logo))throw new Error("Logo must be an https:// or ipfs:// link.");
+ var lines=["Launch on Clanker (Base, chain 8453)","",
+  "Name: "+name,"Symbol: "+sym,"Creator tax: "+tax+"%"];
+ if($("desc").value.trim())lines.push("Description: "+$("desc").value.trim());
+ if(logo)lines.push("Logo: "+logo);
+ [["X / Twitter","tw"],["Website","web"],["Telegram","tg"],["Discord","dc"]].forEach(function(f){
+  var v=$(f[1]).value.trim();if(v)lines.push(f[0]+": "+v);
+ });
+ lines.push("","Before signing on Clanker: chain Base (8453), tax "+tax+"%, fee recipient = your wallet.");
+ return lines.join("\n");
+}
+$("copyDetails").onclick=function(){
+ try{
+  var text=details();
+  function done(){log("Launch details copied ✓\n\n"+text+"\n\nNow open Clanker deploy and paste them in.","ok")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(done,function(){log(text,"warn")});
+  }else log(text,"warn");
+ }catch(e){log(e.message||String(e),"bad")}
+};
+function showPreview(src){var p=$("preview");if(src){p.src=src;p.style.display="block"}else p.style.display="none"}
+showPreview($("logo").value.trim());
+$("logo").addEventListener("input",function(){var v=$("logo").value.trim();showPreview(/^https:\/\//.test(v)?v:"")});
+async function uploadLogo(file){
+ if(!file)return;
+ if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type))throw new Error("Use a PNG, JPG, WEBP or GIF image.");
+ $("uploadHint").textContent="Uploading image…";
+ var bmp=await createImageBitmap(file);
+ var side=Math.min(bmp.width,bmp.height),out=Math.min(512,side);
+ var cv=document.createElement("canvas");cv.width=out;cv.height=out;
+ cv.getContext("2d").drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,out,out);
+ var blob=await new Promise(function(r){cv.toBlob(r,"image/png")});
+ if(blob.size>900000)blob=await new Promise(function(r){cv.toBlob(r,"image/jpeg",0.85)});
+ showPreview(URL.createObjectURL(blob));
+ var buf=new Uint8Array(await blob.arrayBuffer()),bin="";
+ for(var i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+ var r=await fetch("/api/upload",{method:"POST",headers:{"content-type":"application/json"},
+  body:JSON.stringify({type:blob.type,data:btoa(bin)})});
+ var j=await r.json().catch(function(){return{}});
+ if(!j.ok||!j.url)throw new Error(j.error||"Upload failed. Try again, or paste an image link below.");
+ $("logo").value=j.url;showPreview(j.url);
+ $("uploadHint").textContent="Uploaded ✓ Logo link filled in below — copy your launch details when ready.";
+ log("Logo uploaded: "+j.url,"ok");
+}
+$("drop").onclick=function(){$("file").click()};
+$("file").onchange=function(){var f=this.files[0];this.value="";
+ uploadLogo(f).catch(function(e){$("uploadHint").textContent="⚠ "+(e.message||e);log("Logo upload failed.\n"+(e.message||e),"bad")})};
+["dragover","dragenter"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();$("drop").classList.remove("over")})});
+$("drop").addEventListener("drop",function(e){var f=e.dataTransfer.files[0];
+ uploadLogo(f).catch(function(err){$("uploadHint").textContent="⚠ "+(err.message||err);log("Logo upload failed.\n"+(err.message||err),"bad")})});
+</script></body></html>
